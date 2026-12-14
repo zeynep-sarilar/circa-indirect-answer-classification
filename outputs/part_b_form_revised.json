@@ -1,0 +1,181 @@
+{
+  "project_stage": "stage 4: a deep method + a comparison of all methods",
+  "dataset": "CIRCA (goldstandard1), 28,554 English question-answer pairs; four classes, stratified 70/15/15, seed 470; original split verified against prepared data.",
+  "deep_method": {
+    "architecture": "Frozen paraphrase-multilingual-MiniLM-L12-v2 + Logistic Regression; pair features [q, a, q*a, |q-a|], 1536 dimensions",
+    "hyperparameters": "max length 128, encoding batch size 64, normalized embeddings, C=10, balanced class weights, max_iter=2000, seed 470",
+    "val_macro_f1": 0.6498,
+    "time_s": 730.2,
+    "test_macro_f1": 0.6582,
+    "test_accuracy": 0.7621,
+    "time_note": "Computed frozen pair embeddings on cpu."
+  },
+  "all_methods": [
+    {
+      "method": "kNN",
+      "val_macro_f1": 0.428577,
+      "test_macro_f1": 0.45478379349150294,
+      "test_accuracy": 0.5875350140056023
+    },
+    {
+      "method": "decision tree",
+      "val_macro_f1": 0.406852,
+      "test_macro_f1": 0.3948
+    },
+    {
+      "method": "RF",
+      "val_macro_f1": 0.4503,
+      "test_macro_f1": 0.4489
+    },
+    {
+      "method": "GB",
+      "val_macro_f1": 0.5003,
+      "test_macro_f1": 0.5234
+    },
+    {
+      "method": "SVM",
+      "val_macro_f1": 0.4466,
+      "test_macro_f1": 0.4424
+    },
+    {
+      "method": "MLP",
+      "val_macro_f1": 0.5229,
+      "test_macro_f1": 0.5175
+    },
+    {
+      "method": "deep method",
+      "val_macro_f1": 0.6497770987412913,
+      "test_macro_f1": 0.6582321900510059
+    }
+  ],
+  "additional_methods": [
+    {
+      "method": "Logistic Regression (TF-IDF/SVD)",
+      "val_macro_f1": 0.403262,
+      "test_macro_f1": 0.4422
+    },
+    {
+      "method": "Improved Linear SVM (raw TF-IDF, 20000, 1–2 grams, stop words kept)",
+      "val_macro_f1": 0.6883558060085324,
+      "test_macro_f1": 0.7170101913928605,
+      "test_accuracy": 0.8008870214752568
+    }
+  ],
+  "unsupervised_on_your_data": {
+    "embedding": "TF-IDF 5000 with English stop words removed + TruncatedSVD 300",
+    "k": 14,
+    "silhouette": 0.057097,
+    "ARI": -0.000324,
+    "NMI": 0.011828,
+    "n": 4283,
+    "k4": {
+      "k": 4,
+      "inertia": 2093.704345703125,
+      "silhouette": 0.045771047472953796,
+      "ARI": 0.0021188653599714096,
+      "NMI": 0.005042974989288772
+    },
+    "ward_k4": {
+      "k": 4,
+      "silhouette": 0.024474047124385834,
+      "ARI": 0.020331245674432705,
+      "NMI": 0.004522710465173425
+    }
+  },
+  "comment": "Historical U10 scores are preserved in part_b_form_original.json. Final re-evaluation used the identical split; improved SVM and kNN results were updated. Improved SVM has the best validation and test macro-F1.",
+  "verification": {
+    "scikit_learn": "1.8.0",
+    "identical_split": true,
+    "svm_report": {
+      "C": 1,
+      "validation_grid": [
+        [
+          0.674672653759568,
+          0.1
+        ],
+        [
+          0.6796668784078043,
+          0.3
+        ],
+        [
+          0.6883558060085324,
+          1
+        ]
+      ],
+      "val_macro_f1": 0.6883558060085324,
+      "test_macro_f1": 0.7170101913928605,
+      "test_accuracy": 0.8008870214752568,
+      "labels": [
+        "Yes",
+        "No",
+        "Yes, subject to some conditions",
+        "In the middle, neither yes nor no"
+      ],
+      "confusion_matrix": [
+        [
+          1799,
+          315,
+          40,
+          22
+        ],
+        [
+          318,
+          1260,
+          20,
+          27
+        ],
+        [
+          41,
+          11,
+          334,
+          2
+        ],
+        [
+          25,
+          30,
+          2,
+          38
+        ]
+      ],
+      "classification_report": {
+        "Yes": {
+          "precision": 0.8240952817224003,
+          "recall": 0.8267463235294118,
+          "f1-score": 0.8254186740078,
+          "support": 2176.0
+        },
+        "No": {
+          "precision": 0.7797029702970297,
+          "recall": 0.7753846153846153,
+          "f1-score": 0.7775377969762419,
+          "support": 1625.0
+        },
+        "Yes, subject to some conditions": {
+          "precision": 0.8434343434343434,
+          "recall": 0.8608247422680413,
+          "f1-score": 0.8520408163265306,
+          "support": 388.0
+        },
+        "In the middle, neither yes nor no": {
+          "precision": 0.42696629213483145,
+          "recall": 0.4,
+          "f1-score": 0.41304347826086957,
+          "support": 95.0
+        },
+        "accuracy": 0.8008870214752568,
+        "macro avg": {
+          "precision": 0.7185497218971513,
+          "recall": 0.7157389202955171,
+          "f1-score": 0.7170101913928605,
+          "support": 4284.0
+        },
+        "weighted avg": {
+          "precision": 0.8002014432226776,
+          "recall": 0.8008870214752568,
+          "f1-score": 0.8005230910123349,
+          "support": 4284.0
+        }
+      }
+    }
+  }
+}

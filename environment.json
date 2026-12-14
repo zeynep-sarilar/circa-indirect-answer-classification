@@ -1,0 +1,16 @@
+{
+  "verification_environment": {
+    "python": "3.12.16",
+    "scikit-learn": "1.8.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "joblib": "1.5.3"
+  },
+  "historical_U10": {
+    "scikit-learn": "1.6.1",
+    "torch": null,
+    "sentence-transformers": null,
+    "note": "Neural package versions not printed in archived outputs. Notebook 03/04 now logs versions."
+  }
+}

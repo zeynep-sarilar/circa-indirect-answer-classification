@@ -1,0 +1,34 @@
+[
+  {
+    "method": "SVD-300; remove stops",
+    "C": 0.01,
+    "val_macro_f1": 0.4465610995042685,
+    "test_macro_f1": 0.4423568056928223,
+    "test_accuracy": 0.5882352941176471,
+    "conditional_f1": 0.42788461538461536
+  },
+  {
+    "method": "Raw 5k; remove stops",
+    "C": 0.1,
+    "val_macro_f1": 0.5179970857262152,
+    "test_macro_f1": 0.5266667283839008,
+    "test_accuracy": 0.6465919701213819,
+    "conditional_f1": 0.5194805194805194
+  },
+  {
+    "method": "Raw 5k; keep stops",
+    "C": 0.3,
+    "val_macro_f1": 0.6415208852223522,
+    "test_macro_f1": 0.6674514642505609,
+    "test_accuracy": 0.7635387488328664,
+    "conditional_f1": 0.8290282902829028
+  },
+  {
+    "method": "Raw 20k; 1-2 grams",
+    "C": 1,
+    "val_macro_f1": 0.6883558060085324,
+    "test_macro_f1": 0.7170101913928605,
+    "test_accuracy": 0.8008870214752568,
+    "conditional_f1": 0.8520408163265306
+  }
+]
